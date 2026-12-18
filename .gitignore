@@ -1,0 +1,16 @@
+.venv/
+.env*
+data/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.db*
+*.pem
+evaluation-*.json
+*.pdf
+*.docx
+*.zip
+*.key
+*.pfx
+*.log
+.azure/

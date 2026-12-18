@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!app/
+!app/**
+**/__pycache__/
+!deploy/
+deploy/*
+!deploy/start.sh
+!deploy/cloud.Dockerfile

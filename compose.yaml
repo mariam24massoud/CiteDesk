@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    ports: ["127.0.0.1:8001:8000"]
+    environment:
+      OLLAMA_HOST: ${CITEDESK_OLLAMA_URL:-http://host.docker.internal:11434}
+    volumes: ["docs:/srv/data"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health',timeout=3)"]
+      interval: 10s
+      retries: 6
+  ollama:
+    profiles: ["isolated"]
+    image: ollama/ollama:latest
+    volumes: ["models:/root/.ollama"]
+volumes:
+  docs:
+  models:
